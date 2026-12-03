@@ -1,30 +1,30 @@
 :root {
-  --white-1: #ffffff;
-  --white-2: #f8fafc;
-  --white-3: #f1f5f9;
-  --white-4: #e2e8f0;
-  --text-color: #0f172a;
-  --card-bg: rgba(255, 255, 255, 0.85);
-  --nav-bg: rgba(255, 255, 255, 0.8);
-  --accent: #2563eb;
-  --btn-bg: #0f172a;
-  --btn-text: #ffffff;
-  --secondary-text: #475569;
-  --border: #cbd5e1;
+  --bg-1: #09090b;
+  --bg-2: #121215;
+  --bg-3: #1c1917;
+  --bg-4: #000000;
+  --text-color: #fafafa;
+  --card-bg: rgba(24, 24, 27, 0.85);
+  --nav-bg: rgba(9, 9, 11, 0.85);
+  --gold-primary: #d4af37;
+  --gold-light: #f3e5ab;
+  --gold-gradient: linear-gradient(135deg, #d4af37 0%, #f5d061 50%, #b8860b 100%);
+  --btn-text: #09090b;
+  --secondary-text: #a1a1aa;
+  --border: rgba(212, 175, 55, 0.28);
 }
 
-body.pearl-mode {
-  --white-1: #fafafa;
-  --white-2: #f4f4f5;
-  --white-3: #e4e4e7;
-  --white-4: #ffffff;
-  --card-bg: rgba(255, 255, 255, 0.9);
-  --nav-bg: rgba(250, 250, 250, 0.85);
-  --accent: #1d4ed8;
-  --btn-bg: #2563eb;
-  --btn-text: #ffffff;
-  --secondary-text: #52525b;
-  --border: #d4d4d8;
+body.royal-noir {
+  --bg-1: #000000;
+  --bg-2: #0a0a0c;
+  --bg-3: #171512;
+  --bg-4: #050505;
+  --card-bg: rgba(15, 15, 18, 0.92);
+  --nav-bg: rgba(0, 0, 0, 0.9);
+  --gold-primary: #eab308;
+  --gold-light: #fef08a;
+  --gold-gradient: linear-gradient(135deg, #eab308 0%, #fde047 50%, #ca8a04 100%);
+  --border: rgba(234, 179, 8, 0.35);
 }
 
 * {
@@ -34,7 +34,7 @@ body.pearl-mode {
   scroll-behavior: smooth;
 }
 
-@keyframes dynamicWhiteFlow {
+@keyframes executiveBlackFlow {
   0% {
     background-position: 0% 50%;
   }
@@ -48,9 +48,9 @@ body.pearl-mode {
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: linear-gradient(-45deg, var(--white-1), var(--white-2), var(--white-3), var(--white-4));
+  background: linear-gradient(-45deg, var(--bg-1), var(--bg-2), var(--bg-3), var(--bg-4));
   background-size: 400% 400%;
-  animation: dynamicWhiteFlow 12s ease infinite;
+  animation: executiveBlackFlow 14s ease infinite;
   color: var(--text-color);
   line-height: 1.6;
   min-height: 100vh;
@@ -73,10 +73,11 @@ body {
 .logo {
   font-size: 1.4rem;
   font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
 .logo span {
-  color: var(--accent);
+  color: var(--gold-primary);
 }
 
 .nav-links {
@@ -93,24 +94,25 @@ body {
 }
 
 .nav-links a:hover {
-  color: var(--accent);
+  color: var(--gold-primary);
 }
 
 #theme-toggle {
-  background: var(--card-bg);
-  color: var(--text-color);
-  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--gold-primary);
+  border: 1px solid var(--gold-primary);
   border-radius: 8px;
   padding: 0.45rem 0.85rem;
   cursor: pointer;
   font-size: 0.9rem;
   font-weight: 600;
-  transition: background 0.2s, box-shadow 0.2s;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
 }
 
 #theme-toggle:hover {
-  background: #ffffff;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  background: var(--gold-primary);
+  color: var(--btn-text);
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
 }
 
 /* Hero */
@@ -124,16 +126,19 @@ body {
 .hero h1 {
   font-size: 3rem;
   margin-bottom: 0.5rem;
+  letter-spacing: -0.5px;
 }
 
 .highlight {
-  color: var(--accent);
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .subtitle {
   font-size: 1.2rem;
   font-weight: 600;
-  color: var(--secondary-text);
+  color: var(--gold-light);
   margin-bottom: 1rem;
 }
 
@@ -156,23 +161,27 @@ body {
   font-weight: 600;
   cursor: pointer;
   border: none;
-  transition: transform 0.2s, opacity 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .btn:hover {
   transform: translateY(-2px);
-  opacity: 0.95;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
 }
 
 .btn.primary {
-  background: var(--btn-bg);
+  background: var(--gold-gradient);
   color: var(--btn-text);
 }
 
 .btn.secondary {
-  border: 1px solid var(--text-color);
-  color: var(--text-color);
+  border: 1px solid var(--gold-primary);
+  color: var(--gold-primary);
   background: transparent;
+}
+
+.btn.secondary:hover {
+  background: rgba(212, 175, 55, 0.1);
 }
 
 /* Sections & Grid */
@@ -186,6 +195,7 @@ body {
   text-align: center;
   font-size: 2rem;
   margin-bottom: 2.5rem;
+  color: var(--gold-light);
 }
 
 .grid {
@@ -200,18 +210,19 @@ body {
   padding: 1.5rem;
   border-radius: 12px;
   border: 1px solid var(--border);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  border-color: var(--gold-primary);
+  box-shadow: 0 8px 26px rgba(212, 175, 55, 0.15);
 }
 
 .card h3 {
   margin-bottom: 0.75rem;
-  color: var(--accent);
+  color: var(--gold-primary);
 }
 
 .card p {
@@ -225,8 +236,9 @@ body {
   margin-right: 0.4rem;
   padding: 0.25rem 0.6rem;
   font-size: 0.8rem;
-  background: rgba(37, 99, 235, 0.1);
-  color: var(--accent);
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: var(--gold-light);
   border-radius: 6px;
   font-weight: 500;
 }
@@ -249,6 +261,13 @@ body {
   backdrop-filter: blur(10px);
   color: var(--text-color);
   font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--gold-primary);
 }
 
 .contact-form input::placeholder,
@@ -259,7 +278,7 @@ body {
 .status-msg {
   text-align: center;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--gold-primary);
 }
 
 footer {
