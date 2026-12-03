@@ -1,101 +1,656 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abdoulaye | Data, AI &amp; Software Architecture</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Alex Morgan - IT Professional Portfolio">
+
+    <title>Alex Morgan | IT Professional</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <header class="navbar">
-    <div class="logo">Abdoulaye<span>.IT</span></div>
-    <nav>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <button id="theme-toggle" aria-label="Switch Organic Theme">🌿 Forest Slate</button>
-  </header>
 
-  <section id="about" class="hero">
-    <div class="hero-content">
-      <div class="eyebrow">DATA &bull; AI &bull; SOFTWARE ARCHITECTURE</div>
-      <h1>Hi, I'm <span class="highlight">Abdoulaye</span></h1>
-      <p class="subtitle">IT Specialist | Systems &amp; Network Administrator | Web Developer</p>
-      <p class="bio">
-        Passionate about building reliable IT infrastructure, securing networks, and developing clean, user-focused web solutions.
-      </p>
-      <div class="hero-buttons">
-        <a href="#projects" class="btn primary">View Projects</a>
-        <a href="#contact" class="btn secondary">Get In Touch</a>
-      </div>
-    </div>
-  </section>
+    <!-- Background effects -->
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
 
-  <section id="skills" class="section">
-    <h2>Technical Skills</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Systems &amp; Networking</h3>
-        <p>Windows Server, Linux (Ubuntu/CentOS), Active Directory, TCP/IP, DNS, DHCP, VPNs</p>
-      </div>
-      <div class="card">
-        <h3>Cloud &amp; Virtualization</h3>
-        <p>AWS, Microsoft Azure, VMware, Docker, Hyper-V</p>
-      </div>
-      <div class="card">
-        <h3>Web &amp; Scripting</h3>
-        <p>HTML5, CSS3, JavaScript, Python, Bash, PowerShell, Git</p>
-      </div>
-      <div class="card">
-        <h3>IT Support &amp; Security</h3>
-        <p>Troubleshooting, Ticketing Systems, Endpoint Security, Firewalls, Backups</p>
-      </div>
-    </div>
-  </section>
+    <!-- NAVIGATION -->
+    <header class="site-header">
+        <nav class="nav container">
 
-  <section id="projects" class="section">
-    <h2>Featured Projects</h2>
-    <div class="grid">
-      <div class="card project-card">
-        <h3>Home Lab &amp; Active Directory Setup</h3>
-        <p>Configured a virtualized enterprise network using Windows Server, Active Directory, Group Policy, and pfSense firewall.</p>
-        <span class="tag">Networking</span>
-        <span class="tag">Windows Server</span>
-      </div>
-      <div class="card project-card">
-        <h3>Automated Backup Script</h3>
-        <p>Created a Python and Bash automation tool to schedule, compress, and verify daily backups across Linux servers.</p>
-        <span class="tag">Python</span>
-        <span class="tag">Linux</span>
-      </div>
-      <div class="card project-card">
-        <h3>Personal IT Portfolio</h3>
-        <p>Designed and deployed a responsive portfolio website hosted on GitHub Pages using HTML, CSS, and JavaScript.</p>
-        <span class="tag">HTML/CSS/JS</span>
-        <span class="tag">GitHub</span>
-      </div>
-    </div>
-  </section>
+            <a href="#home" class="brand">
+                <span class="brand-mark">A<span>.</span></span>
+                <span>ALEX MORGAN</span>
+            </a>
 
-  <section id="contact" class="section">
-    <h2>Contact Me</h2>
-    <form id="contact-form" class="contact-form">
-      <input type="text" id="name" placeholder="Your Name" required />
-      <input type="email" id="email" placeholder="Your Email" required />
-      <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
-      <button type="submit" class="btn primary">Send Message</button>
-      <p id="form-status" class="status-msg"></p>
-    </form>
-  </section>
+            <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
 
-  <footer>
-    <p>&copy; 2026 Abdoulaye. Built with HTML, CSS &amp; JavaScript.</p>
-  </footer>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#expertise">Expertise</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+                <a href="#contact" class="nav-cta">
+                    Let's talk <span>↗</span>
+                </a>
+            </div>
 
-  <script src="script.js"></script>
+        </nav>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <main>
+
+        <section class="hero container" id="home">
+
+            <div class="hero-copy">
+
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    IT PROFESSIONAL · CYBERSECURITY · SYSTEMS
+                </div>
+
+                <h1>
+                    Technology that works.
+                    <br>
+                    <span>Security that lasts.</span>
+                </h1>
+
+                <p class="hero-lead">
+                    I help people and organizations build reliable,
+                    secure, and smarter technology environments —
+                    one thoughtful solution at a time.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#projects" class="button button-primary">
+                        Explore my work <span>↗</span>
+                    </a>
+
+                    <a href="#contact" class="button button-ghost">
+                        Get in touch
+                    </a>
+
+                </div>
+
+                <div class="hero-proof">
+
+                    <div class="proof-avatars">
+                        <span>IT</span>
+                        <span>SEC</span>
+                        <span>AI</span>
+                    </div>
+
+                    <p>
+                        <strong>Curious by nature.</strong>
+                        <br>
+                        Committed to continuous learning.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- TECHNOLOGY VISUAL -->
+            <div class="hero-visual">
+
+                <div class="visual-orbit orbit-a"></div>
+                <div class="visual-orbit orbit-b"></div>
+
+                <div class="visual-core">
+                    <div class="core-inner">
+                        <span class="core-symbol">⌘</span>
+                        <span class="core-label">
+                            SYSTEM<br>OPTIMIZED
+                        </span>
+                    </div>
+                </div>
+
+                <div class="float-card card-top">
+
+                    <span class="mini-icon cyan">⌁</span>
+
+                    <div>
+                        <small>NETWORK STATUS</small>
+                        <strong>
+                            <i class="status-dot"></i>
+                            All systems operational
+                        </strong>
+                    </div>
+
+                </div>
+
+                <div class="float-card card-bottom">
+
+                    <span class="mini-icon blue">◈</span>
+
+                    <div>
+                        <small>SECURITY POSTURE</small>
+                        <strong>Proactive protection</strong>
+                    </div>
+
+                    <span class="shield">✓</span>
+
+                </div>
+
+                <div class="visual-caption">
+                    <span>01 / 04</span>
+                    <span>SECURE · CONNECTED · RESILIENT</span>
+                </div>
+
+            </div>
+
+            <div class="scroll-cue">
+                <span></span>
+                SCROLL TO EXPLORE
+            </div>
+
+        </section>
+
+
+        <!-- CORE PRINCIPLES -->
+        <section class="metrics container">
+
+            <div>
+                <strong>01</strong>
+                <span>Security-first<br>thinking</span>
+            </div>
+
+            <div>
+                <strong>02</strong>
+                <span>Reliable systems<br>& support</span>
+            </div>
+
+            <div>
+                <strong>03</strong>
+                <span>Continuous<br>improvement</span>
+            </div>
+
+            <div>
+                <strong>04</strong>
+                <span>Human-centered<br>technology</span>
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="section container" id="about">
+
+            <div class="section-kicker">
+                01 — ABOUT ME
+            </div>
+
+            <div class="about-grid">
+
+                <div>
+                    <h2>
+                        Making complex technology feel
+                        <span>simple.</span>
+                    </h2>
+                </div>
+
+                <div class="about-text">
+
+                    <p class="large-copy">
+                        I'm an IT professional driven by problem-solving,
+                        digital security, and the belief that great
+                        technology should make life easier.
+                    </p>
+
+                    <p>
+                        I enjoy understanding how systems work,
+                        finding practical ways to improve them,
+                        and helping people feel confident using technology.
+
+                        My approach combines curiosity, clear communication,
+                        and a security-minded perspective.
+                    </p>
+
+                    <a href="#contact" class="text-link">
+                        More about my approach <span>→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXPERTISE SECTION -->
+        <section class="section expertise-section" id="expertise">
+
+            <div class="container">
+
+                <div class="section-kicker">
+                    02 — WHAT I DO
+                </div>
+
+                <div class="section-heading">
+
+                    <h2>
+                        Areas of <span>expertise.</span>
+                    </h2>
+
+                    <p>
+                        Practical skills for a connected,
+                        protected, and productive world.
+                    </p>
+
+                </div>
+
+
+                <div class="expertise-grid">
+
+                    <article class="skill-card">
+
+                        <div class="skill-icon">⌘</div>
+                        <span class="card-number">01</span>
+
+                        <h3>IT Support & Troubleshooting</h3>
+
+                        <p>
+                            Diagnosing technical issues, supporting users,
+                            and keeping devices and workflows running smoothly.
+                        </p>
+
+                        <div class="tags">
+                            <span>Help Desk</span>
+                            <span>Windows</span>
+                            <span>Problem Solving</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="skill-card featured">
+
+                        <div class="skill-icon">◈</div>
+                        <span class="card-number">02</span>
+
+                        <h3>Cybersecurity</h3>
+
+                        <p>
+                            Building security awareness and exploring
+                            practical ways to reduce risk and protect
+                            digital assets.
+                        </p>
+
+                        <div class="tags">
+                            <span>Security Basics</span>
+                            <span>Risk Awareness</span>
+                            <span>Linux</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="skill-card">
+
+                        <div class="skill-icon">⌁</div>
+                        <span class="card-number">03</span>
+
+                        <h3>Systems & Networking</h3>
+
+                        <p>
+                            Understanding the infrastructure behind
+                            dependable connectivity, systems, and services.
+                        </p>
+
+                        <div class="tags">
+                            <span>Networking</span>
+                            <span>Systems</span>
+                            <span>TCP/IP</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="skill-card">
+
+                        <div class="skill-icon">✳</div>
+                        <span class="card-number">04</span>
+
+                        <h3>Cloud & Emerging Tech</h3>
+
+                        <p>
+                            Learning modern platforms and intelligent tools
+                            that help teams work more effectively.
+                        </p>
+
+                        <div class="tags">
+                            <span>Cloud Concepts</span>
+                            <span>AI Tools</span>
+                            <span>Automation</span>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS SECTION -->
+        <section class="section container" id="projects">
+
+            <div class="section-kicker">
+                03 — SELECTED WORK
+            </div>
+
+            <div class="section-heading">
+
+                <h2>
+                    Learning by <span>building.</span>
+                </h2>
+
+                <p>
+                    A selection of hands-on labs,
+                    experiments, and practical projects.
+                </p>
+
+            </div>
+
+
+            <div class="projects-grid">
+
+                <!-- PROJECT 1 -->
+                <article class="project-card project-wide">
+
+                    <div class="project-art network-art">
+
+                        <div class="network-lines"></div>
+
+                        <div class="node node-one">CLIENT</div>
+                        <div class="node node-two">FIREWALL</div>
+                        <div class="node node-three">SERVER</div>
+
+                        <div class="network-label">
+                            NETWORK LAB / 001
+                        </div>
+
+                    </div>
+
+                    <div class="project-info">
+
+                        <div>
+                            <span class="project-type">
+                                NETWORKING · LAB
+                            </span>
+
+                            <h3>Small Network Design</h3>
+
+                            <p>
+                                A practice environment exploring network
+                                structure, device communication,
+                                and basic security controls.
+                            </p>
+                        </div>
+
+                        <span class="project-arrow">↗</span>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROJECT 2 -->
+                <article class="project-card">
+
+                    <div class="project-art terminal-art">
+
+                        <div class="terminal-window">
+
+                            <div class="terminal-head">
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                                <span>terminal — bash</span>
+                            </div>
+
+                            <div class="terminal-body">
+
+                                <p><b>$</b> whoami</p>
+
+                                <p class="terminal-output">
+                                    security-minded learner
+                                </p>
+
+                                <p><b>$</b> ls -la /labs</p>
+
+                                <p class="terminal-output">
+                                    linux&nbsp;&nbsp; logs&nbsp;&nbsp; scripts
+                                </p>
+
+                                <p><b>$</b> <em>_</em></p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="project-info">
+
+                        <div>
+                            <span class="project-type">
+                                LINUX · LAB
+                            </span>
+
+                            <h3>Linux Command Lab</h3>
+
+                            <p>
+                                Practicing essential commands,
+                                file permissions, and system navigation.
+                            </p>
+                        </div>
+
+                        <span class="project-arrow">↗</span>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROJECT 3 -->
+                <article class="project-card">
+
+                    <div class="project-art security-art">
+
+                        <div class="security-ring">
+                            SECURE<br>BY DESIGN
+                        </div>
+
+                        <div class="security-chip chip-a">MFA</div>
+                        <div class="security-chip chip-b">PATCH</div>
+                        <div class="security-chip chip-c">BACKUP</div>
+
+                    </div>
+
+                    <div class="project-info">
+
+                        <div>
+                            <span class="project-type">
+                                SECURITY · RESEARCH
+                            </span>
+
+                            <h3>Personal Security Checklist</h3>
+
+                            <p>
+                                A practical checklist covering account
+                                security, updates, backups, and safer habits.
+                            </p>
+                        </div>
+
+                        <span class="project-arrow">↗</span>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <p class="project-note">
+                Replace these examples with your own completed projects,
+                screenshots, and GitHub links.
+            </p>
+
+        </section>
+
+
+        <!-- MOTIVATIONAL SECTION -->
+        <section class="statement-section">
+
+            <div class="container statement-content">
+
+                <span class="quote-mark">“</span>
+
+                <h2>
+                    Stay curious.
+                    <br>
+                    <span>Stay secure.</span>
+                    Keep improving.
+                </h2>
+
+                <p>
+                    Technology never stands still.
+                    Neither does my learning.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT SECTION -->
+        <section class="section container contact-section" id="contact">
+
+            <div class="section-kicker">
+                04 — GET IN TOUCH
+            </div>
+
+            <div class="contact-grid">
+
+                <div>
+
+                    <h2>
+                        Have a challenge?
+                        <br>
+                        Let's <span>solve it.</span>
+                    </h2>
+
+                    <p class="contact-intro">
+                        I'm open to opportunities, collaborations,
+                        and conversations about technology.
+                    </p>
+
+                    <a href="mailto:hello@example.com" class="email-link">
+                        hello@example.com <span>↗</span>
+                    </a>
+
+                </div>
+
+
+                <form class="contact-form" id="contactForm">
+
+                    <label for="name">Your name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Jane Smith"
+                        required
+                    >
+
+                    <label for="email">Email address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="jane@company.com"
+                        required
+                    >
+
+                    <label for="message">How can I help?</label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="4"
+                        placeholder="Tell me a little about your project..."
+                        required
+                    ></textarea>
+
+                    <button type="submit" class="button button-primary">
+                        Prepare message <span>↗</span>
+                    </button>
+
+                    <p class="form-note" id="formNote">
+                        Your email app will open with your message ready to send.
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="container footer-inner">
+
+            <a href="#home" class="brand">
+                <span class="brand-mark">A<span>.</span></span>
+                <span>ALEX MORGAN</span>
+            </a>
+
+            <p>
+                Designed with curiosity. Built for what's next.
+            </p>
+
+            <div class="footer-links">
+
+                <a href="#home">Back to top ↑</a>
+
+                <span>
+                    © <span id="year"></span> Alex Morgan
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
 </body>
 </html>
