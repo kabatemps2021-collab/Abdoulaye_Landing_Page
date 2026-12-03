@@ -1,19 +1,19 @@
-// Toggle between Obsidian Gold and Royal Noir executive themes
+// Toggle between Warm Stone (Light) and Deep Forest Slate (Dark) Organic Minimalism
 const themeToggle = document.getElementById("theme-toggle");
 const body = document.body;
 
 themeToggle.addEventListener("click", () => {
-  body.classList.toggle("royal-noir");
-  themeToggle.textContent = body.classList.contains("royal-noir")
-    ? "✨ Obsidian Gold"
-    : "👑 Royal Noir";
+  body.classList.toggle("forest-slate");
+  themeToggle.textContent = body.classList.contains("forest-slate")
+    ? "🪨 Warm Stone"
+    : "🌿 Forest Slate";
 });
 
-// Subtle interactive shift of the dark background gradient based on mouse movement
+// Subtle interactive shift of the organic gradient layer based on cursor movement
 document.addEventListener("mousemove", (e) => {
   const xPercent = Math.round((e.clientX / window.innerWidth) * 100);
   const yPercent = Math.round((e.clientY / window.innerHeight) * 100);
-  body.style.backgroundPosition = `${xPercent}% ${yPercent}%`;
+  body.style.backgroundPosition = `0 0, 0 0, ${xPercent}% ${yPercent}%`;
 });
 
 // Contact Form Submission Feedback
