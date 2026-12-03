@@ -1,10 +1,19 @@
-// Dark / Light Mode Toggle
+// Toggle between Ocean Blue and Deep Midnight Blue dynamic gradients
 const themeToggle = document.getElementById("theme-toggle");
 const body = document.body;
 
 themeToggle.addEventListener("click", () => {
-  body.classList.toggle("dark-mode");
-  themeToggle.textContent = body.classList.contains("dark-mode") ? "☀️" : "🌙";
+  body.classList.toggle("deep-blue");
+  themeToggle.textContent = body.classList.contains("deep-blue")
+    ? "☀️ Ocean Blue"
+    : "🌊 Deep Blue";
+});
+
+// Subtle interactive shift of the blue background angle based on mouse movement
+document.addEventListener("mousemove", (e) => {
+  const xPercent = Math.round((e.clientX / window.innerWidth) * 100);
+  const yPercent = Math.round((e.clientY / window.innerHeight) * 100);
+  body.style.backgroundPosition = `${xPercent}% ${yPercent}%`;
 });
 
 // Contact Form Submission Feedback
