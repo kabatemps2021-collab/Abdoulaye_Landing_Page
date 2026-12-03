@@ -1,21 +1,30 @@
 :root {
-  --bg-color: #f8fafc;
-  --text-color: #0f172a;
-  --card-bg: #ffffff;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --secondary-text: #475569;
-  --border: #e2e8f0;
+  --blue-1: #0284c7;
+  --blue-2: #2563eb;
+  --blue-3: #1d4ed8;
+  --blue-4: #38bdf8;
+  --text-color: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.12);
+  --nav-bg: rgba(15, 23, 42, 0.45);
+  --accent: #7dd3fc;
+  --btn-bg: #ffffff;
+  --btn-text: #1d4ed8;
+  --secondary-text: #e0f2fe;
+  --border: rgba(255, 255, 255, 0.25);
 }
 
-body.dark-mode {
-  --bg-color: #0f172a;
-  --text-color: #f8fafc;
-  --card-bg: #1e293b;
-  --primary: #3b82f6;
-  --primary-hover: #60a5fa;
-  --secondary-text: #94a3b8;
-  --border: #334155;
+body.deep-blue {
+  --blue-1: #090d16;
+  --blue-2: #0f172a;
+  --blue-3: #1e3a8a;
+  --blue-4: #0369a1;
+  --card-bg: rgba(15, 23, 42, 0.65);
+  --nav-bg: rgba(9, 13, 22, 0.75);
+  --accent: #38bdf8;
+  --btn-bg: #38bdf8;
+  --btn-text: #0f172a;
+  --secondary-text: #bae6fd;
+  --border: rgba(56, 189, 248, 0.25);
 }
 
 * {
@@ -25,12 +34,26 @@ body.dark-mode {
   scroll-behavior: smooth;
 }
 
+@keyframes dynamicBlueFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: var(--bg-color);
+  background: linear-gradient(-45deg, var(--blue-1), var(--blue-2), var(--blue-3), var(--blue-4));
+  background-size: 400% 400%;
+  animation: dynamicBlueFlow 12s ease infinite;
   color: var(--text-color);
   line-height: 1.6;
-  transition: background-color 0.3s, color 0.3s;
+  min-height: 100vh;
 }
 
 /* Navbar */
@@ -39,7 +62,8 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 8%;
-  background: var(--card-bg);
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
@@ -52,7 +76,7 @@ body {
 }
 
 .logo span {
-  color: var(--primary);
+  color: var(--accent);
 }
 
 .nav-links {
@@ -65,19 +89,27 @@ body {
   text-decoration: none;
   color: var(--text-color);
   font-weight: 500;
+  transition: color 0.2s;
 }
 
 .nav-links a:hover {
-  color: var(--primary);
+  color: var(--accent);
 }
 
 #theme-toggle {
-  background: none;
+  background: var(--card-bg);
+  color: var(--text-color);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 0.4rem 0.7rem;
+  padding: 0.45rem 0.85rem;
   cursor: pointer;
-  font-size: 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+#theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.22);
 }
 
 /* Hero */
@@ -94,7 +126,7 @@ body {
 }
 
 .highlight {
-  color: var(--primary);
+  color: var(--accent);
 }
 
 .subtitle {
@@ -123,21 +155,22 @@ body {
   font-weight: 600;
   cursor: pointer;
   border: none;
-  transition: 0.2s;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
 }
 
 .btn.primary {
-  background: var(--primary);
-  color: #fff;
-}
-
-.btn.primary:hover {
-  background: var(--primary-hover);
+  background: var(--btn-bg);
+  color: var(--btn-text);
 }
 
 .btn.secondary {
-  border: 1px solid var(--primary);
-  color: var(--primary);
+  border: 1px solid var(--text-color);
+  color: var(--text-color);
   background: transparent;
 }
 
@@ -162,19 +195,21 @@ body {
 
 .card {
   background: var(--card-bg);
+  backdrop-filter: blur(10px);
   padding: 1.5rem;
   border-radius: 12px;
   border: 1px solid var(--border);
-  transition: transform 0.2s;
+  transition: transform 0.2s, background 0.2s;
 }
 
 .card:hover {
   transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.18);
 }
 
 .card h3 {
   margin-bottom: 0.75rem;
-  color: var(--primary);
+  color: var(--accent);
 }
 
 .card p {
@@ -188,8 +223,8 @@ body {
   margin-right: 0.4rem;
   padding: 0.25rem 0.6rem;
   font-size: 0.8rem;
-  background: rgba(37, 99, 235, 0.1);
-  color: var(--primary);
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--text-color);
   border-radius: 6px;
 }
 
@@ -208,14 +243,20 @@ body {
   border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--card-bg);
+  backdrop-filter: blur(10px);
   color: var(--text-color);
   font-family: inherit;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: var(--secondary-text);
 }
 
 .status-msg {
   text-align: center;
   font-weight: 500;
-  color: var(--primary);
+  color: var(--accent);
 }
 
 footer {
