@@ -1,15 +1,15 @@
-// Toggle between Ocean Blue and Deep Midnight Blue dynamic gradients
+// Toggle between Pure White and Soft Pearl dynamic gradients
 const themeToggle = document.getElementById("theme-toggle");
 const body = document.body;
 
 themeToggle.addEventListener("click", () => {
-  body.classList.toggle("deep-blue");
-  themeToggle.textContent = body.classList.contains("deep-blue")
-    ? "☀️ Ocean Blue"
-    : "🌊 Deep Blue";
+  body.classList.toggle("pearl-mode");
+  themeToggle.textContent = body.classList.contains("pearl-mode")
+    ? "🤍 Pure White"
+    : "✨ Soft Pearl";
 });
 
-// Subtle interactive shift of the blue background angle based on mouse movement
+// Subtle interactive shift of the white background gradient based on mouse movement
 document.addEventListener("mousemove", (e) => {
   const xPercent = Math.round((e.clientX / window.innerWidth) * 100);
   const yPercent = Math.round((e.clientY / window.innerHeight) * 100);
