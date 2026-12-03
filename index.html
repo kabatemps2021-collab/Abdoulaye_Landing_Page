@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdoulaye | IT Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">Abdoulaye<span>.IT</span></div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button id="theme-toggle" aria-label="Toggle Dark Mode">🌙</button>
+  </header>
+
+  <section id="about" class="hero">
+    <div class="hero-content">
+      <h1>Hi, I'm <span class="highlight">Abdoulaye</span></h1>
+      <p class="subtitle">IT Specialist | Systems &amp; Network Administrator | Web Developer</p>
+      <p class="bio">
+        Passionate about building reliable IT infrastructure, securing networks, and developing clean, user-focused web solutions.
+      </p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn primary">View Projects</a>
+        <a href="#contact" class="btn secondary">Get In Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <h2>Technical Skills</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Systems &amp; Networking</h3>
+        <p>Windows Server, Linux (Ubuntu/CentOS), Active Directory, TCP/IP, DNS, DHCP, VPNs</p>
+      </div>
+      <div class="card">
+        <h3>Cloud &amp; Virtualization</h3>
+        <p>AWS, Microsoft Azure, VMware, Docker, Hyper-V</p>
+      </div>
+      <div class="card">
+        <h3>Web &amp; Scripting</h3>
+        <p>HTML5, CSS3, JavaScript, Python, Bash, PowerShell, Git</p>
+      </div>
+      <div class="card">
+        <h3>IT Support &amp; Security</h3>
+        <p>Troubleshooting, Ticketing Systems, Endpoint Security, Firewalls, Backups</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <h2>Featured Projects</h2>
+    <div class="grid">
+      <div class="card project-card">
+        <h3>Home Lab &amp; Active Directory Setup</h3>
+        <p>Configured a virtualized enterprise network using Windows Server, Active Directory, Group Policy, and pfSense firewall.</p>
+        <span class="tag">Networking</span>
+        <span class="tag">Windows Server</span>
+      </div>
+      <div class="card project-card">
+        <h3>Automated Backup Script</h3>
+        <p>Created a Python and Bash automation tool to schedule, compress, and verify daily backups across Linux servers.</p>
+        <span class="tag">Python</span>
+        <span class="tag">Linux</span>
+      </div>
+      <div class="card project-card">
+        <h3>Personal IT Portfolio</h3>
+        <p>Designed and deployed a responsive portfolio website hosted on GitHub Pages using HTML, CSS, and JavaScript.</p>
+        <span class="tag">HTML/CSS/JS</span>
+        <span class="tag">GitHub</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact Me</h2>
+    <form id="contact-form" class="contact-form">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="email" id="email" placeholder="Your Email" required />
+      <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn primary">Send Message</button>
+      <p id="form-status" class="status-msg"></p>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Abdoulaye. Built with HTML, CSS &amp; JavaScript.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
