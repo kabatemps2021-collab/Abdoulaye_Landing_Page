@@ -1,105 +1,79 @@
-/* =========================================
-   MIDNIGHT BLUE — IT PROFESSIONAL PORTFOLIO
-   Main JavaScript
-========================================= */
+// 1. Dynamic Theme Switcher with LocalStorage Persistence
+const themeButtons = document.querySelectorAll(".theme-btn");
+const rootElement = document.documentElement;
 
+const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+setTheme(savedTheme);
 
-/* 1. MOBILE NAVIGATION */
-
-const menuToggle = document.querySelector(".menu-toggle");
-
-const navLinks = document.querySelector(".nav-links");
-
-
-menuToggle.addEventListener("click", () => {
-
-    const isOpen = navLinks.classList.toggle("open");
-
-    menuToggle.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-    );
-
+themeButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const selectedTheme = btn.getAttribute("data-set-theme");
+    setTheme(selectedTheme);
+  });
 });
 
+function setTheme(theme) {
+  rootElement.setAttribute("data-theme", theme);
+  localStorage.setItem("portfolio-theme", theme);
 
-/* 2. CLOSE MENU AFTER CLICKING A LINK */
+  themeButtons.forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-set-theme") === theme);
+  });
+}
 
-navLinks.querySelectorAll("a").forEach((link) => {
+// 2. Dynamic Typewriter Effect for IT Specialties
+const roles = [
+  "Systems & Network Administration",
+  "AI-Enabled Healthcare IT Support",
+  "Cloud Infrastructure & Security",
+  "Hardware & OS Troubleshooting"
+];
 
-    link.addEventListener("click", () => {
+const typedElement = document.getElementById("typed-role");
+let roleIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
 
-        navLinks.classList.remove("open");
+function typeEffect() {
+  const currentRole = roles[roleIndex];
 
-        menuToggle.setAttribute(
-            "aria-expanded",
-            "false"
-        );
+  if (isDeleting) {
+    typedElement.textContent = currentRole.substring(0, charIndex - 1);
+    charIndex--;
+  } else {
+    typedElement.textContent = currentRole.substring(0, charIndex + 1);
+    charIndex++;
+  }
 
+  let speed = isDeleting ? 40 : 80;
+
+  if (!isDeleting && charIndex === currentRole.length) {
+    speed = 1800; // Pause when full phrase is typed
+    isDeleting = true;
+  } else if (isDeleting && charIndex === 0) {
+    isDeleting = false;
+    roleIndex = (roleIndex + 1) % roles.length;
+    speed = 400;
+  }
+
+  setTimeout(typeEffect, speed);
+}
+
+typeEffect();
+
+// 3. Scroll Reveal Animation
+const revealElements = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
     });
+  },
+  { threshold: 0.15 }
+);
 
-});
-
-
-/* 3. DYNAMIC FOOTER YEAR */
-
-document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-
-/* 4. CONTACT FORM */
-
-const contactForm = document.getElementById("contactForm");
-
-const formNote = document.getElementById("formNote");
-
-
-contactForm.addEventListener("submit", (event) => {
-
-    event.preventDefault();
-
-    // Retrieve form information
-    const formData = new FormData(contactForm);
-
-    const name = formData.get("name").trim();
-
-    const email = formData.get("email").trim();
-
-    const message = formData.get("message").trim();
-
-
-    // IMPORTANT:
-    // Replace this address with your real email address.
-
-    const recipient = "hello@example.com";
-
-
-    // Prepare email subject
-    const subject = encodeURIComponent(
-        `Portfolio inquiry from ${name}`
-    );
-
-
-    // Prepare email content
-    const body = encodeURIComponent(
-
-        `Hello Alex,
-
-${message}
-
-Best regards,
-${name}
-${email}`
-
-    );
-
-
-    // Display feedback
-    formNote.textContent = "Opening your email app...";
-
-
-    // Open the visitor's default email application
-    window.location.href =
-        `mailto:${recipient}?subject=${subject}&body=${body}`;
-
-});
+revealElements.forEach((el) => observer.observe(el));
