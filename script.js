@@ -77,3 +77,30 @@ const observer = new IntersectionObserver(
 );
 
 revealElements.forEach((el) => observer.observe(el));
+// 4. Filtrage interactif des certifications et compétences
+const filterButtons = document.querySelectorAll(".filter-btn");
+const filterItems = document.querySelectorAll(".filter-item");
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    // Mise à jour du bouton actif
+    filterButtons.forEach((btn) => btn.classList.remove("active"));
+    button.classList.add("active");
+
+    const filterValue = button.getAttribute("data-filter");
+
+    filterItems.forEach((item) => {
+      const categories = item.getAttribute("data-category").split(" ");
+      const matches = filterValue === "all" || categories.includes(filterValue);
+
+      if (matches) {
+        item.classList.remove("hidden", "fade-in");
+        void item.offsetWidth; // Relance proprement l'animation CSS
+        item.classList.add("fade-in", "visible");
+      } else {
+        item.classList.add("hidden");
+        item.classList.remove("fade-in");
+      }
+    });
+  });
+});
