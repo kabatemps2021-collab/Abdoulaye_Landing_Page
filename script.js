@@ -25,7 +25,7 @@ function setTheme(theme) {
 const roles = [
   "Systems & Network Administration",
   "AI-Enabled Healthcare IT Support",
-  "AI Essentials",
+  "Google AI Essentials",
   "Hardware & OS Troubleshooting"
 ];
 
