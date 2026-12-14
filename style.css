@@ -480,3 +480,12 @@ footer {
   object-fit: contain;
   display: block;
 }
+/* Réduire la taille des badges dans la section Certifications */
+#certifications img,
+section img[alt*="Badge"] {
+  width: 75px !important;
+  height: 75px !important;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 12px;
+}
