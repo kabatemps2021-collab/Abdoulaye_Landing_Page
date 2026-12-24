@@ -721,7 +721,7 @@ section img[alt*="Badge"] {
   font-size: 0.875rem;
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
-/* Subtle, theme-aware technology background */
+/* Constellation technology background anchored toward the corporate portrait */
 #tech-bg {
   position: fixed;
   inset: 0;
@@ -729,7 +729,7 @@ section img[alt*="Badge"] {
   height: 100%;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.7;
+  opacity: 0.92;
 }
 
 body {
@@ -742,15 +742,37 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background-image:
-    radial-gradient(circle at 20% 18%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 45%),
-    linear-gradient(to right, color-mix(in srgb, var(--accent) 4.5%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 4.5%, transparent) 1px, transparent 1px);
-  background-size: 100% 100%, 56px 56px, 56px 56px;
-  mask-image: radial-gradient(ellipse at 50% 35%, #000 32%, transparent 88%);
+  background:
+    radial-gradient(
+      circle at 76% 36%,
+      color-mix(in srgb, var(--accent) 28%, transparent) 0%,
+      color-mix(in srgb, var(--accent) 10%, transparent) 24%,
+      transparent 54%
+    ),
+    radial-gradient(
+      ellipse at 32% 48%,
+      transparent 18%,
+      color-mix(in srgb, var(--bg) 78%, #020617) 100%
+    );
 }
 
-/* Keep foreground sections cleanly above the background */
+@media (max-width: 900px) {
+  body::before {
+    background:
+      radial-gradient(
+        circle at 50% 42%,
+        color-mix(in srgb, var(--accent) 24%, transparent) 0%,
+        color-mix(in srgb, var(--accent) 8%, transparent) 28%,
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse at 50% 50%,
+        transparent 22%,
+        color-mix(in srgb, var(--bg) 78%, #020617) 100%
+      );
+  }
+}
+
 header,
 main,
 section,
