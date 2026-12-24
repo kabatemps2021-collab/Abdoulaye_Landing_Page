@@ -677,3 +677,47 @@ section img[alt*="Badge"] {
   background: color-mix(in srgb, var(--accent) 18%, var(--surface));
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
 }
+/* Full-width About Me band */
+.about-band {
+  display: block;
+  width: 100%;
+  clear: both;
+  padding: 2.5rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.about-band__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+}
+
+.about-band__copy {
+  flex: 1 1 540px;
+  max-width: 760px;
+}
+
+.about-band__copy h2 {
+  margin: 0 0 0.5rem;
+}
+
+.about-band__copy p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.about-band__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.about-band__tags span {
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
