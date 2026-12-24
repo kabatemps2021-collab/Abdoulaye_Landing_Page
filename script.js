@@ -78,7 +78,7 @@ const observer = new IntersectionObserver(
 
 revealElements.forEach((el) => observer.observe(el));
 // 4. Filtrage interactif des certifications et compétences
-const filterButtons = document.querySelectorAll(".filter-btn");
+const certFilterButtons = document.querySelectorAll(".filter-btn");
 const filterItems = document.querySelectorAll(".filter-item");
 
 certFilterButtons.forEach((button) => {
@@ -105,7 +105,7 @@ certFilterButtons.forEach((button) => {
   });
 });
 const labsGrid = document.getElementById('labs-grid');
-const filterButtons = document.querySelectorAll('.filter-btn');
+const labFilterButtons = document.querySelectorAll('.lab-filters .filter-btn');
 let labsData = [];
 
 function renderLabs(filter = 'all') {
