@@ -512,3 +512,108 @@ section img[alt*="Badge"] {
     height: 170px;
   }
 }
+/* Lab Videos Section */
+.lab-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.lab-filters .filter-btn {
+  background: var(--surface);
+  color: inherit;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.lab-filters .filter-btn.active {
+  border-color: var(--accent);
+  outline: 1px solid var(--accent);
+}
+
+.labs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+
+.lab-card {
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.lab-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  cursor: pointer;
+  background: #0b1120;
+}
+
+.lab-thumb img,
+.lab-thumb iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  display: block;
+}
+
+.lab-badge {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+}
+
+.lab-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.lab-body {
+  padding: 1rem 1.15rem 1.25rem;
+}
+
+.lab-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.lab-meta {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.lab-notes {
+  font-size: 0.85rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.lab-notes:hover {
+  text-decoration: underline;
+}
+
+.lab-empty {
+  opacity: 0.8;
+  padding: 1rem 0;
+}
