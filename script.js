@@ -110,12 +110,10 @@ let labsData = [];
 
 function renderLabs(filter = 'all') {
   if (!labsGrid) return;
-  const items = filter === 'all'
-    ? labsData
-    : labsData.filter((item) => item.category === filter);
+  const items = filter === 'all' ? labsData : labsData.filter((item) => item.category === filter);
 
   if (!items.length) {
-    labsGrid.innerHTML = '<p class="lab-empty">Aucun lab dans cette catégorie pour le moment.</p>';
+    labsGrid.innerHTML = '<p class="lab-empty">No labs in this category yet.</p>';
     return;
   }
 
@@ -123,10 +121,9 @@ function renderLabs(filter = 'all') {
     const hasVideo = Boolean(lab.youtubeId && lab.youtubeId.trim());
     const thumbHtml = hasVideo
       ? `<img src="https://img.youtube.com/vi/${lab.youtubeId}/hqdefault.jpg" alt="${lab.title}" loading="lazy" />`
-      : `<div class="lab-placeholder">Aperçu vidéo bientôt disponible</div>`;
-
+      : `<div class="lab-placeholder">Video walkthrough coming soon</div>`;
     const notesLink = lab.notesUrl
-      ? `<a class="lab-notes" href="${lab.notesUrl}" target="_blank" rel="noopener noreferrer">Notes / Commandes</a>`
+      ? `<a class="lab-notes" href="${lab.notesUrl}" target="_blank" rel="noopener noreferrer">Notes / Commands</a>`
       : '';
 
     return `
@@ -151,12 +148,11 @@ function renderLabs(filter = 'all') {
     thumb.addEventListener('click', () => {
       const id = thumb.dataset.videoId;
       if (!id) return;
-      const title = thumb.dataset.title || 'Vidéo de lab';
+      const title = thumb.dataset.title || 'Lab video';
       thumb.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen title="${title}"></iframe>`;
     });
   });
 }
-
 
 labFilterButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -177,6 +173,6 @@ fetch('labs.json', { cache: 'no-store' })
   })
   .catch(() => {
     if (labsGrid) {
-      labsGrid.innerHTML = '<p class="lab-empty">Impossible de charger labs.json pour le moment.</p>';
+      labsGrid.innerHTML = '<p class="lab-empty">Unable to load labs.json right now.</p>';
     }
   });
