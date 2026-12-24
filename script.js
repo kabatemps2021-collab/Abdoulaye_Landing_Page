@@ -104,3 +104,78 @@ filterButtons.forEach((button) => {
     });
   });
 });
+const labsGrid = document.getElementById('labs-grid');
+const filterButtons = document.querySelectorAll('.filter-btn');
+let labsData = [];
+
+function renderLabs(filter = 'all') {
+  if (!labsGrid) return;
+  const items = filter === 'all'
+    ? labsData
+    : labsData.filter((item) => item.category === filter);
+
+  if (!items.length) {
+    labsGrid.innerHTML = '<p class="lab-empty">Aucun lab dans cette catégorie pour le moment.</p>';
+    return;
+  }
+
+  labsGrid.innerHTML = items.map((lab) => {
+    const hasVideo = Boolean(lab.youtubeId && lab.youtubeId.trim());
+    const thumbHtml = hasVideo
+      ? `<img src="https://img.youtube.com/vi/${lab.youtubeId}/hqdefault.jpg" alt="${lab.title}" loading="lazy" />`
+      : `<div class="lab-placeholder">Aperçu vidéo bientôt disponible</div>`;
+
+    const notesLink = lab.notesUrl
+      ? `<a class="lab-notes" href="${lab.notesUrl}" target="_blank" rel="noopener noreferrer">Notes / Commandes</a>`
+      : '';
+
+    return `
+      <article class="lab-card">
+        <div class="lab-thumb" data-video-id="${lab.youtubeId || ''}" data-title="${lab.title}">
+          ${thumbHtml}
+          <span class="lab-badge">${lab.status || 'Lab'}</span>
+        </div>
+        <div class="lab-body">
+          <h3>${lab.title}</h3>
+          <p>${lab.summary}</p>
+          <div class="lab-footer">
+            <span class="lab-meta">${lab.stack || ''}</span>
+            ${notesLink}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  labsGrid.querySelectorAll('.lab-thumb').forEach((thumb) => {
+    thumb.addEventListener('click', () => {
+      const id = thumb.dataset.videoId;
+      if (!id) return;
+      const title = thumb.dataset.title || 'Vidéo de lab';
+      thumb.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen title="${title}"></iframe>`;
+    });
+  });
+}
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    filterButtons.forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderLabs(btn.dataset.filter);
+  });
+});
+
+fetch('labs.json', { cache: 'no-store' })
+  .then((res) => {
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  })
+  .then((data) => {
+    labsData = Array.isArray(data) ? data : [];
+    renderLabs('all');
+  })
+  .catch(() => {
+    if (labsGrid) {
+      labsGrid.innerHTML = '<p class="lab-empty">Impossible de charger labs.json pour le moment.</p>';
+    }
+  });
