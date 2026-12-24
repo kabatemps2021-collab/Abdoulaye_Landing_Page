@@ -176,3 +176,75 @@ fetch('labs.json', { cache: 'no-store' })
       labsGrid.innerHTML = '<p class="lab-empty">Unable to load labs.json right now.</p>';
     }
   });
+/* Theme-aware technology background nodes (#tech-bg) */
+(() => {
+  const canvas = document.getElementById("tech-bg");
+  if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const ctx = canvas.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let width = 0;
+  let height = 0;
+  let nodes = [];
+
+  const resize = () => {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = Math.min(34, Math.max(14, Math.floor((width * height) / 52000)));
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.22,
+      vy: (Math.random() - 0.5) * 0.22,
+      r: Math.random() * 1.4 + 0.8
+    }));
+  };
+
+  const getAccentRgb = () => {
+    const theme = document.documentElement.dataset.theme;
+    if (theme === "blue") return "56, 189, 248";   // matches --accent: #38bdf8
+    if (theme === "light") return "37, 99, 235";  // matches --accent: #2563eb
+    return "234, 179, 8";                         // matches --accent: #eab308 (dark)
+  };
+
+  const step = () => {
+    ctx.clearRect(0, 0, width, height);
+    const rgb = getAccentRgb();
+
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      a.x += a.vx;
+      a.y += a.vy;
+      if (a.x < 0 || a.x > width) a.vx *= -1;
+      if (a.y < 0 || a.y > height) a.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${rgb}, 0.26)`;
+      ctx.fill();
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dist < 135) {
+          const alpha = (1 - dist / 135) * 0.11;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = `rgba(${rgb}, ${alpha})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(step);
+  };
+
+  resize();
+  window.addEventListener("resize", resize, { passive: true });
+  requestAnimationFrame(step);
+})();
