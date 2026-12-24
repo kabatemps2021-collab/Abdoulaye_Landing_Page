@@ -617,3 +617,28 @@ section img[alt*="Badge"] {
   opacity: 0.8;
   padding: 1rem 0;
 }
+/* CTA actions (Resume, GitHub, LinkedIn) */
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.btn-secondary {
+  background: var(--surface, rgba(255, 255, 255, 0.06));
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: inherit;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent, #38bdf8);
+}
+
+.btn-disabled,
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
