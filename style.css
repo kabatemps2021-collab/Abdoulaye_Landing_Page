@@ -642,3 +642,37 @@ section img[alt*="Badge"] {
   cursor: not-allowed;
   pointer-events: none;
 }
+.hero-photo-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.profile-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.social-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface, rgba(255, 255, 255, 0.08));
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.social-circle:hover,
+.social-circle:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--accent, #38bdf8);
+  background: rgba(56, 189, 248, 0.14);
+}
