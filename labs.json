@@ -1,0 +1,22 @@
+[
+  {
+    "id": "dns-gpo-lab",
+    "title": "Déploiement DNS & GPO en lab",
+    "category": "infra",
+    "status": "En cours",
+    "youtubeId": "",
+    "summary": "Configuration d'une zone DNS interne, test de résolution et validation des stratégies de sécurité.",
+    "stack": "Windows Server • VMware",
+    "notesUrl": ""
+  },
+  {
+    "id": "triage-ia-lab",
+    "title": "Triage de tickets assisté par IA",
+    "category": "ai-health",
+    "status": "Planifié",
+    "youtubeId": "",
+    "summary": "Structuration de prompts et journalisation d'incidents simulés dans un environnement isolé.",
+    "stack": "Prompting • Logs",
+    "notesUrl": ""
+  }
+]
