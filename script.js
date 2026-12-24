@@ -157,7 +157,6 @@ function renderLabs(filter = 'all') {
   });
 }
 
-const labFilterButtons = document.querySelectorAll('.lab-filters .filter-btn');
 
 labFilterButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
