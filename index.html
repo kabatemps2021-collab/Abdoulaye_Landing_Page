@@ -15,6 +15,7 @@
         <a href="#expertise">Expertise</a>
         <a href="#certifications">Certifications</a> 
         <a href="#projects">Projects</a>
+        <a href="#labs">Labs</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="theme-controls" aria-label="Theme Switcher">
@@ -151,7 +152,24 @@
       </div>
     </div>
   </section>
+  <!-- Lab Videos -->
+<section id="labs" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Lab Videos &amp; Walkthroughs</h2>
+      <p>Démonstrations pratiques de configuration, diagnostics et automatisation en environnement de test.</p>
+    </div>
 
+    <div class="lab-filters" role="tablist" aria-label="Filtrer les vidéos de lab">
+      <button class="filter-btn active" data-filter="all" type="button">Tous</button>
+      <button class="filter-btn" data-filter="infra" type="button">Infra &amp; Réseau</button>
+      <button class="filter-btn" data-filter="security" type="button">Sécurité</button>
+      <button class="filter-btn" data-filter="ai-health" type="button">AI &amp; Healthcare</button>
+    </div>
+
+    <div id="labs-grid" class="labs-grid" aria-live="polite"></div>
+  </div>
+</section>
   <!-- Contact Section -->
   <section id="contact" class="section contact-section">
     <div class="container contact-box reveal">
