@@ -176,7 +176,7 @@ fetch('labs.json', { cache: 'no-store' })
       labsGrid.innerHTML = '<p class="lab-empty">Unable to load labs.json right now.</p>';
     }
   });
-/* Theme-aware technology background nodes (#tech-bg) */
+/* Dynamic constellation technology background (#tech-bg) anchored to photo-profil.jpg */
 (() => {
   const canvas = document.getElementById("tech-bg");
   if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -186,6 +186,42 @@ fetch('labs.json', { cache: 'no-store' })
   let width = 0;
   let height = 0;
   let nodes = [];
+  let pulses = [];
+  let pointer = { x: null, y: null, active: false };
+
+  const getPalette = () => {
+    const theme = document.documentElement.dataset.theme;
+    if (theme === "light") {
+      return { glow: "37, 99, 235", node: "30, 64, 175", line: "59, 130, 246" };
+    }
+    if (theme === "blue") {
+      return { glow: "34, 211, 238", node: "125, 211, 252", line: "56, 189, 248" };
+    }
+    return { glow: "234, 179, 8", node: "125, 211, 252", line: "56, 189, 248" };
+  };
+
+  const getFocusPoint = () => {
+    const portrait = document.querySelector('img[src*="photo-profil"]');
+    if (portrait) {
+      const rect = portrait.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        return {
+          fx: rect.left + rect.width * 0.5,
+          fy: rect.top + rect.height * 0.45
+        };
+      }
+    }
+    if (width <= 900) return { fx: width * 0.5, fy: height * 0.42 };
+    return { fx: width * 0.76, fy: height * 0.36 };
+  };
+
+  const portraitWeight = (x, y, fx, fy) => {
+    const radius = Math.max(260, Math.min(width, height) * 0.44);
+    const dist = Math.hypot(x - fx, y - fy);
+    const proximity = Math.max(0, 1 - dist / radius);
+    const bottomBand = y > height * 0.78 ? (y - height * 0.78) / (height * 0.22) : 0;
+    return Math.min(1, proximity * 1.15 + bottomBand * 0.3);
+  };
 
   const resize = () => {
     width = window.innerWidth;
@@ -194,55 +230,145 @@ fetch('labs.json', { cache: 'no-store' })
     canvas.height = height * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = Math.min(34, Math.max(14, Math.floor((width * height) / 52000)));
-    nodes = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.22,
-      vy: (Math.random() - 0.5) * 0.22,
-      r: Math.random() * 1.4 + 0.8
-    }));
+    const { fx, fy } = getFocusPoint();
+    const count = Math.min(96, Math.max(46, Math.floor((width * height) / 20500)));
+    nodes = Array.from({ length: count }, (_, idx) => {
+      const biasPortrait = Math.random() < 0.42;
+      const angle = Math.random() * Math.PI * 2;
+      const spread = Math.random() * Math.min(width, height) * 0.34;
+      const x = biasPortrait ? Math.min(width, Math.max(0, fx + Math.cos(angle) * spread)) : Math.random() * width;
+      const y = biasPortrait ? Math.min(height, Math.max(0, fy + Math.sin(angle) * spread)) : Math.random() * height;
+      return {
+        x,
+        y,
+        vx: (Math.random() - 0.5) * 0.34,
+        vy: (Math.random() - 0.5) * 0.34,
+        r: Math.random() * 1.6 + 0.7,
+        phase: idx * 0.7
+      };
+    });
+    pulses = [];
   };
 
-  const getAccentRgb = () => {
-    const theme = document.documentElement.dataset.theme;
-    if (theme === "blue") return "56, 189, 248";   // matches --accent: #38bdf8
-    if (theme === "light") return "37, 99, 235";  // matches --accent: #2563eb
-    return "234, 179, 8";                         // matches --accent: #eab308 (dark)
+  const spawnPulse = (edges) => {
+    if (!edges.length || pulses.length >= 18) return;
+    const edge = edges[Math.floor(Math.random() * edges.length)];
+    pulses.push({
+      a: edge.a,
+      b: edge.b,
+      t: 0,
+      speed: 0.014 + Math.random() * 0.016
+    });
   };
 
-  const step = () => {
+  const step = (time) => {
     ctx.clearRect(0, 0, width, height);
-    const rgb = getAccentRgb();
+    const pal = getPalette();
+    const { fx, fy } = getFocusPoint();
+
+    const grad = ctx.createRadialGradient(fx, fy, 18, fx, fy, Math.max(width, height) * 0.44);
+    grad.addColorStop(0, `rgba(${pal.glow}, 0.25)`);
+    grad.addColorStop(0.45, `rgba(${pal.line}, 0.09)`);
+    grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const maxDist = Math.min(175, Math.max(120, width * 0.115));
+    const activeEdges = [];
 
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
       a.x += a.vx;
       a.y += a.vy;
-      if (a.x < 0 || a.x > width) a.vx *= -1;
-      if (a.y < 0 || a.y > height) a.vy *= -1;
 
-      ctx.beginPath();
-      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${rgb}, 0.26)`;
-      ctx.fill();
+      if (pointer.active && pointer.x !== null) {
+        const dx = pointer.x - a.x;
+        const dy = pointer.y - a.y;
+        const d = Math.hypot(dx, dy);
+        if (d > 1 && d < 170) {
+          const force = (1 - d / 170) * 0.018;
+          a.vx += (dx / d) * force;
+          a.vy += (dy / d) * force;
+        }
+      }
+
+      a.vx *= 0.992;
+      a.vy *= 0.992;
+      if (Math.hypot(a.vx, a.vy) < 0.08) {
+        a.vx += (Math.random() - 0.5) * 0.06;
+        a.vy += (Math.random() - 0.5) * 0.06;
+      }
+
+      if (a.x < -20) a.x = width + 20;
+      if (a.x > width + 20) a.x = -20;
+      if (a.y < -20) a.y = height + 20;
+      if (a.y > height + 20) a.y = -20;
+
+      const wA = portraitWeight(a.x, a.y, fx, fy);
 
       for (let j = i + 1; j < nodes.length; j++) {
         const b = nodes[j];
         const dist = Math.hypot(a.x - b.x, a.y - b.y);
-        if (dist < 135) {
-          const alpha = (1 - dist / 135) * 0.11;
+        if (dist < maxDist) {
+          const wB = portraitWeight(b.x, b.y, fx, fy);
+          const focus = Math.max(wA, wB);
+          const wave = 0.78 + 0.22 * Math.sin(time * 0.002 + a.phase);
+          const alpha = (1 - dist / maxDist) * (0.04 + focus * 0.24) * wave;
+
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
-          ctx.strokeStyle = `rgba(${rgb}, ${alpha})`;
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = `rgba(${pal.line}, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = focus > 0.55 ? 1.05 : 0.65;
           ctx.stroke();
+
+          if (focus > 0.25 && Math.random() < 0.012) {
+            activeEdges.push({ a, b });
+          }
         }
       }
+
+      const pulseR = 0.85 + 0.22 * Math.sin(time * 0.003 + a.phase);
+      const nodeAlpha = 0.12 + wA * 0.58;
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r * (0.85 + wA * 0.55) * pulseR, 0, Math.PI * 2);
+      ctx.fillStyle = wA > 0.65
+        ? `rgba(${pal.glow}, ${nodeAlpha.toFixed(3)})`
+        : `rgba(${pal.node}, ${(nodeAlpha * 0.65).toFixed(3)})`;
+      ctx.fill();
     }
+
+    if (Math.random() < 0.28) spawnPulse(activeEdges);
+
+    for (let i = pulses.length - 1; i >= 0; i--) {
+      const p = pulses[i];
+      p.t += p.speed;
+      if (p.t >= 1) {
+        pulses.splice(i, 1);
+        continue;
+      }
+      const x = p.a.x + (p.b.x - p.a.x) * p.t;
+      const y = p.a.y + (p.b.y - p.a.y) * p.t;
+      const alpha = Math.sin(p.t * Math.PI) * 0.85;
+
+      ctx.beginPath();
+      ctx.arc(x, y, 1.8, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${pal.glow}, ${alpha.toFixed(3)})`;
+      ctx.fill();
+    }
+
     requestAnimationFrame(step);
   };
+
+  window.addEventListener("pointermove", (e) => {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    pointer.active = true;
+  }, { passive: true });
+
+  window.addEventListener("pointerleave", () => {
+    pointer.active = false;
+  }, { passive: true });
 
   resize();
   window.addEventListener("resize", resize, { passive: true });
