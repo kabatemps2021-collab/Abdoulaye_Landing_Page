@@ -12,7 +12,6 @@
     <div class="container nav-content">
       <a href="#" class="logo">IT<span>Pro</span>.</a>
       <nav class="nav-links">
-        <a href="#about">About</a>
         <a href="#expertise">Expertise</a>
         <a href="#certifications">Certifications</a> 
         <a href="#projects">Projects</a>
@@ -79,21 +78,27 @@
   </a>
 </div>      
 </div>
-    <section id="about" class="section about-section">
-      <div class="container">
-        <h2>About</h2>
-        <p class="about-lead">
-          IT support and operations specialist focused on resilient endpoints, structured troubleshooting,
-          and practical AI-assisted workflows. Combining hands-on operational discipline with healthcare
-          IT training, I keep clinical and corporate teams moving with clear documentation and minimal downtime.
-        </p>
-        <div class="about-highlights">
-          <span>Incident &amp; Endpoint Support</span>
-          <span>HIPAA &amp; Access Hygiene</span>
-          <span>Runbooks &amp; Handoffs</span>
+      <!-- Interactive Terminal Status Card -->
+      <div class="terminal-card">
+        <div class="terminal-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="terminal-title">system-status.sh</span>
+        </div>
+        <div class="terminal-body">
+          <p><span class="prompt">$</span> whoami</p>
+          <p class="output">IT Support &amp; Infrastructure Specialist</p>
+          <p><span class="prompt">$</span> cat core_stack.txt</p>
+          <p class="output">[+] Windows Server &amp; Linux Administration</p>
+          <p class="output">[+] Networking (TCP/IP, DNS, DHCP, VPN)</p>
+          <p class="output">[+] Healthcare IT &amp; AI Workflow Automation</p>
+          <p><span class="prompt">$</span> uptime</p>
+          <p class="output">99.98% System Reliability | Ready to Deploy</p>
         </div>
       </div>
-    </section>  
+    </div>
+  </section>
 
   <!-- Core Expertise -->
   <section id="expertise" class="section">
