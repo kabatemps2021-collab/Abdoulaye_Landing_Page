@@ -81,10 +81,10 @@ revealElements.forEach((el) => observer.observe(el));
 const filterButtons = document.querySelectorAll(".filter-btn");
 const filterItems = document.querySelectorAll(".filter-item");
 
-filterButtons.forEach((button) => {
+certFilterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     // Mise à jour du bouton actif
-    filterButtons.forEach((btn) => btn.classList.remove("active"));
+    certFilterButtons.forEach((btn) => btn.classList.remove("active"));
     button.classList.add("active");
 
     const filterValue = button.getAttribute("data-filter");
@@ -157,9 +157,11 @@ function renderLabs(filter = 'all') {
   });
 }
 
-filterButtons.forEach((btn) => {
+const labFilterButtons = document.querySelectorAll('.lab-filters .filter-btn');
+
+labFilterButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
-    filterButtons.forEach((b) => b.classList.remove('active'));
+    labFilterButtons.forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
     renderLabs(btn.dataset.filter);
   });
